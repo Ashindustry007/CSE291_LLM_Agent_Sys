@@ -37,13 +37,13 @@ VLLM_SERIES: tuple[str, ...] = (
     "vllm:num_requests_running",
     "vllm:num_requests_waiting",
     "vllm:num_preemptions",
+    "vllm:continuum_pins",
+    "vllm:continuum_unpins",
+    "vllm:continuum_pinned_blocks",
     "vllm:request_queue_time_seconds",
     "vllm:request_prefill_time_seconds",
     "vllm:request_decode_time_seconds",
     "vllm:inter_token_latency_seconds",
-    "vllm:continuum_pins",
-    "vllm:continuum_unpins",
-    "vllm:continuum_pinned_blocks",
 )
 
 SGLANG_SERIES: tuple[str, ...] = (
