@@ -23,6 +23,8 @@ IDS_FILE=/data/SWE-bench_Pro-os/v2/easy30_ids.txt
 JOB_ARGS=()
 MODEL=openai/Qwen/Qwen3-14B-AWQ
 MAX_OUTPUT_TOKENS=2048
+# A copy of the Nemotron task dirs, e.g. one whose Dockerfiles use a different apt mirror.
+NEMOTRON_DIR="${NEMOTRON_DIR:-/data/datasets/nemotron-terminal}"
 
 for name in SERVE_RUN_ID CONCURRENCY MAX_MODEL_LEN MAX_NUM_SEQS MAX_BATCHED_TOKENS EVICTION_POLICY PREEMPTION_POLICY; do
   if [[ -z "${!name:-}" ]]; then echo "missing required env var: ${name}" >&2; exit 2; fi
@@ -40,14 +42,14 @@ case "${JOB}" in
     # The task-declared docker_image is NVIDIA-internal, so build each task from its own Dockerfile.
     # Summarization is off so a context overflow fails the trial instead of being hidden.
     # nemotron-1 runs only the first picked task (pipeline checks).
-    TASKS_DIR=/data/datasets/nemotron-terminal/smoke5
-    IDS_FILE=/data/datasets/nemotron-terminal/smoke5_ids.txt
+    TASKS_DIR="${NEMOTRON_DIR}/smoke5"
+    IDS_FILE="${NEMOTRON_DIR}/smoke5_ids.txt"
     mapfile -t IDS < <(head -n "$([[ "${JOB}" == "nemotron-1" ]] && echo 1 || echo 5)" "${IDS_FILE}")
     JOB_ARGS=(--force-build --ak enable_summarize=false --ak proactive_summarization_threshold=0) ;;
   nemotron-30)
     # 20 easy + 10 medium Nemotron-Terminal tasks (select_nemotron_smoke.py), same settings as nemotron-smoke.
-    TASKS_DIR=/data/datasets/nemotron-terminal/set30
-    IDS_FILE=/data/datasets/nemotron-terminal/set30_ids.txt
+    TASKS_DIR="${NEMOTRON_DIR}/set30"
+    IDS_FILE="${NEMOTRON_DIR}/set30_ids.txt"
     mapfile -t IDS < "${IDS_FILE}"
     JOB_ARGS=(--force-build --ak enable_summarize=false --ak proactive_summarization_threshold=0) ;;
   *) usage ;;
