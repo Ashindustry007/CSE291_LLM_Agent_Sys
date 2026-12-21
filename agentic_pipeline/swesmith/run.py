@@ -30,6 +30,7 @@ from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, 
 
 from poisson import arrivals
 from session_proxy import RequestLog
+from synth_delay import JITTER_ENV, TIME_ENV
 from tool_span import ToolSpan
 
 MIN_TOOL_TIMEOUT_S = 10
@@ -169,6 +170,8 @@ class RunArgs(BaseModel):
     agent_entry: Path
     docker: str
     python_standalone_dir: str
+    synth_tool_time_s: float = 0.0
+    synth_tool_jitter_s: float = 0.0
 
 
 def check_tool_timeout(tool_timeout_s: int) -> None:
@@ -247,6 +250,15 @@ def sweagent_command(args: RunArgs, config_path: Path, instance_file: Path, inst
         "--instances.deployment.python_standalone_dir", args.python_standalone_dir,
         "--num_workers", "1",
     ]
+
+
+def agent_env(args: RunArgs) -> dict[str, str]:
+    """The agent's environment, with synth_delay.py's knobs set from the run args (0 turns the pad off)."""
+    return {
+        **os.environ,
+        TIME_ENV: str(args.synth_tool_time_s),
+        JITTER_ENV: str(args.synth_tool_jitter_s),
+    }
 
 
 def proxy_failures(run_dir: Path, instance_id: str) -> tuple[int, str | None]:
@@ -461,7 +473,7 @@ async def run_session(
         with log_path.open("w") as log:
             process = await asyncio.create_subprocess_exec(
                 *sweagent_command(args, config_path, instance_file, instance_id),
-                stdout=log, stderr=log, start_new_session=True,
+                stdout=log, stderr=log, start_new_session=True, env=agent_env(args),
             )
             timed_out = False
             try:
@@ -597,6 +609,8 @@ def parse_args() -> RunArgs:
     parser.add_argument("--agent-entry", type=Path, required=True)
     parser.add_argument("--docker", required=True, help="docker executable used to remove leaked containers")
     parser.add_argument("--python-standalone-dir", required=True, help="empty skips the swe-rex glibc image build")
+    parser.add_argument("--synth-tool-time-s", type=float, default=0.0, help="pad each tool call to ~this many s; 0 = off")
+    parser.add_argument("--synth-tool-jitter-s", type=float, default=0.0, help="pad target is U(time - jitter, time + jitter)")
     return RunArgs.model_validate(vars(parser.parse_args()))
 
 

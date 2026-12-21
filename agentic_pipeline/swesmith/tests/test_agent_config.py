@@ -29,6 +29,7 @@ from agent_entry import (
     patch_glibc_dockerfile,
 )
 from run import AgentConfig, resolve_config
+from synth_delay import SynthDelay
 from tool_span import ToolSpan
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "agent_config.yaml"
@@ -276,3 +277,16 @@ def test_install_glibc_patch_overrides_property(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr(DockerDeployment, "glibc_dockerfile", DockerDeployment.glibc_dockerfile)
     install_glibc_patch()
     assert original_dockerfile() == patch_glibc_dockerfile(original)
+
+
+def test_span_hook_pads_short_tool_to_synthetic_target(tmp_path: Path) -> None:
+    out_path = tmp_path / "spans.jsonl"
+    hook = SpanHook(out_path, "s1", TOOL_TIMEOUT_S, SynthDelay(time_s=0.3, jitter_s=0.1))
+    step = StepOutput(action="ls", observation="a b", execution_time=0.0)
+    hook.on_step_start()
+    hook.on_action_started(step=step)
+    hook.on_action_executed(step=step)
+    hook.on_step_done(step=step, info={})
+    span = read_span(out_path)
+    assert 0.2 <= span.execution_time_s <= 0.45
+    assert 0.0 < span.synthetic_delay_s <= span.execution_time_s

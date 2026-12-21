@@ -17,3 +17,5 @@ class ToolSpan(BaseModel):
     timed_out: bool
     step_exit_status: str | None
     observation_chars: int
+    # Seconds of synth_delay.py padding inside [t_tool_start, t_tool_end]; 0 for runs without it.
+    synthetic_delay_s: float = 0.0

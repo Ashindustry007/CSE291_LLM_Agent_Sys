@@ -15,6 +15,7 @@ from sweagent.run import run_batch
 from sweagent.types import AgentInfo, StepOutput
 from swerex.deployment.docker import DockerDeployment
 
+from synth_delay import SynthDelay, synth_delay_from_env
 from tool_span import ToolSpan
 
 TIMEOUT_MARKER = "was cancelled because it took more than"
@@ -75,15 +76,20 @@ def tool_name(action: str) -> str:
 
 
 class SpanHook(AbstractAgentHook):
-    def __init__(self, out_path: Path, session_id: str, execution_timeout_s: float) -> None:
+    def __init__(
+        self, out_path: Path, session_id: str, execution_timeout_s: float, synth: SynthDelay | None = None
+    ) -> None:
         self._out_path = out_path
         self._session_id = session_id
         self._execution_timeout_s = execution_timeout_s
+        self._synth = synth
         self._step = 0
         self._step_start = 0.0
         self._tool_start: float | None = None
         self._tool_end: float | None = None
         self._started_action = ""
+        self._calls = 0
+        self._synthetic_delay_s = 0.0
 
     def on_step_start(self) -> None:
         self._step += 1
@@ -91,6 +97,8 @@ class SpanHook(AbstractAgentHook):
         self._tool_start = None
         self._tool_end = None
         self._started_action = ""
+        self._calls = 0
+        self._synthetic_delay_s = 0.0
 
     def on_action_started(self, *, step: StepOutput) -> None:
         self._tool_start = time.time()
@@ -98,6 +106,13 @@ class SpanHook(AbstractAgentHook):
         self._started_action = step.action
 
     def on_action_executed(self, *, step: StepOutput) -> None:
+        # The pad runs before the stamp, so it counts as tool time and the next LLM turn waits for it.
+        if self._synth is not None and self._tool_start is not None:
+            pad_s = self._synth.pad_s(self._session_id, self._step, self._calls, time.time() - self._tool_start)
+            self._calls += 1
+            if pad_s > 0:
+                time.sleep(pad_s)
+                self._synthetic_delay_s += pad_s
         self._tool_end = time.time()
 
     def on_step_done(self, *, step: StepOutput, info: AgentInfo) -> None:
@@ -122,6 +137,7 @@ class SpanHook(AbstractAgentHook):
             timed_out=timed_out,
             step_exit_status=exit_status,
             observation_chars=len(step.observation),
+            synthetic_delay_s=self._synthetic_delay_s,
         )
         with self._out_path.open("a") as handle:
             handle.write(span.model_dump_json() + "\n")
@@ -132,10 +148,11 @@ def main() -> None:
     if separator != "--":
         raise SystemExit(f"expected '--' after session_id, got {separator!r}")
     original = agents.get_agent_from_config
+    synth = synth_delay_from_env()
 
     def with_hook(config: agents.AgentConfig) -> agents.AbstractAgent:
         agent = original(config)
-        agent.add_hook(SpanHook(Path(out_path), session_id, config.tools.execution_timeout))
+        agent.add_hook(SpanHook(Path(out_path), session_id, config.tools.execution_timeout, synth))
         return agent
 
     run_batch.get_agent_from_config = with_hook
