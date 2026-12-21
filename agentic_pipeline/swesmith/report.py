@@ -27,7 +27,7 @@ from request_records import GAUGES, US, Gauges, RequestRecord, attach_peaks, per
 from run import MAX_TOOL_TIMEOUT_S, Session
 from run_csv import dmon_columns, percentile
 from session_proxy import RequestLog
-from summarize_sla import Sample, delta, load_samples
+from summarize_sla import Engine, Sample, delta, load_samples
 from tool_span import ToolSpan
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
@@ -41,6 +41,7 @@ ALL = "all"
 NO_SPAN = "no_span"
 SAMPLE_PERIOD_S = 1.0
 SESSIONS_PID = 3
+# vLLM-only series; on SGLang they are absent, so prefix hit rate is None and spec deltas are 0.
 PREFIX_QUERIES_KEY = "vllm:prefix_cache_queries_total"
 SPEC_ACCEPTED_KEY = "vllm:spec_decode_num_accepted_tokens_total"
 SPEC_DRAFTED_KEY = "vllm:spec_decode_num_draft_tokens_total"
@@ -50,6 +51,7 @@ SEGMENT_COLORS: dict[SegmentKind, str] = {"session": "#dddddd", "gap": "#f4b183"
 class ReportArgs(BaseModel):
     model_config = ConfigDict(frozen=True)
     run_dir: Path
+    engine: Engine
     window_start: float | None
     kv_pool_gb: float | None
 
@@ -717,9 +719,9 @@ def write_models_csv(path: Path, model: type[ModelT], rows: list[ModelT]) -> Non
         writer.writerows(r.model_dump() for r in rows)
 
 
-def write_report(run_dir: Path, window_start: float | None, kv_pool_gb: float | None) -> None:
+def write_report(run_dir: Path, engine: Engine, window_start: float | None, kv_pool_gb: float | None) -> None:
     inputs = load_inputs(run_dir)
-    gauges = GAUGES["vllm"]
+    gauges = GAUGES[engine]
     start = window_start if window_start is not None else inputs.samples[0].ts
     out = run_dir / "report"
     out.mkdir(exist_ok=True)
@@ -753,6 +755,7 @@ def write_report(run_dir: Path, window_start: float | None, kv_pool_gb: float | 
 def parse_args(argv: list[str]) -> ReportArgs:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--engine", choices=("vllm", "sglang"), default="vllm")
     parser.add_argument("--window-start", type=float, default=None, help="epoch of the first dmon row; default first server_metrics ts")
     parser.add_argument("--kv-pool-gb", type=float, default=None, help="KV pool size in GB, enables goodput per GB of KV")
     return ReportArgs.model_validate(vars(parser.parse_args(argv)))
@@ -760,7 +763,7 @@ def parse_args(argv: list[str]) -> ReportArgs:
 
 def main(argv: list[str]) -> None:
     args = parse_args(argv)
-    write_report(args.run_dir, args.window_start, args.kv_pool_gb)
+    write_report(args.run_dir, args.engine, args.window_start, args.kv_pool_gb)
 
 
 if __name__ == "__main__":

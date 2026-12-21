@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Run ONE SWE-bench Verified experiment cell (SWE-agent sessions, Poisson arrivals, in-flight cap C) against a running vLLM.
+# Run ONE SWE-bench Verified experiment cell (SWE-agent sessions, Poisson arrivals, in-flight cap C) against a running vLLM
+# (default) or SGLang (ENGINE=sglang, server from bench/serve_sglang.sh on port 30000).
 # Same cell as run_swesmith.sh minus the C++ image allow-list and scoring; the sessions come from select_verified.py.
 #
 #   SERVE_RUN_ID=... CONCURRENCY=1 MAX_MODEL_LEN=30000 MAX_NUM_SEQS=8 MAX_BATCHED_TOKENS=8192 \
@@ -8,9 +9,11 @@
 #
 # Required env: SERVE_RUN_ID CONCURRENCY MAX_MODEL_LEN MAX_NUM_SEQS MAX_BATCHED_TOKENS EVICTION_POLICY PREEMPTION_POLICY
 #   COUNT (first N rows of the instances file; 1 is the canary) RATE (sessions/s; 1000000 = back-to-back) SEED TOOL_TIMEOUT_S (10..15).
-# Optional env: RUN_TAG; NO_SPECULATOR=1 (server started without a speculator: skip the spec-live gate);
+# Optional env: ENGINE (vllm|sglang, default vllm); RUN_TAG; NO_SPECULATOR=1 (server started without a speculator: skip the spec-live gate);
 #   INSTANCES_FILE (default ${INSTANCES_DIR}/instances_smoke20.jsonl);
-#   RESULTS_ROOT INSTANCES_DIR SWEAGENT_PY VLLM_PY UPSTREAM PROXY_PORT DOCKER override the box defaults below.
+#   SYNTH_TOOL_TIME_S / SYNTH_TOOL_JITTER_S (default 0 = off): pad every tool call to U(T-J, T+J) s, run id gets -syn<T>;
+#   RESULTS_ROOT INSTANCES_DIR SWEAGENT_PY VLLM_PY SGLANG_PY UPSTREAM PROXY_PORT DOCKER override the box defaults below.
+# VLLM_PY is the bench env (collector, run.py, reports) for both engines; SGLANG_PY only reports the SGLang version.
 # Exit codes: 2 bad env, 3 speculator not live, 5 a swe-rex container is already running (leftover from another cell).
 # swe-rex containers are named <sanitized image>-<uuid4>; only containers matching that pattern are ever removed.
 # SERVE_RUN_ID is the RUN_ID the server was started with, so its serve.log and knobs are copied in.
@@ -24,7 +27,14 @@ INSTANCES_DIR="${INSTANCES_DIR:-/data/swebench}"
 INSTANCES_FILE="${INSTANCES_FILE:-${INSTANCES_DIR}/instances_smoke20.jsonl}"
 SWEAGENT_PY="${SWEAGENT_PY:-/data/envs/sweagent/bin/python}"
 VLLM_PY="${VLLM_PY:-/data/envs/vllm/bin/python}"
-UPSTREAM="${UPSTREAM:-http://127.0.0.1:8000}"
+SGLANG_PY="${SGLANG_PY:-/data/envs/sglang/bin/python}"
+ENGINE="${ENGINE:-vllm}"
+case "${ENGINE}" in
+  vllm) DEFAULT_PORT=8000 ENGINE_PY="${VLLM_PY}" ENGINE_TAG="" ;;
+  sglang) DEFAULT_PORT=30000 ENGINE_PY="${SGLANG_PY}" ENGINE_TAG="-sglang" ;;
+  *) echo "ENGINE must be vllm or sglang, got ${ENGINE}" >&2; exit 2 ;;
+esac
+UPSTREAM="${UPSTREAM:-http://127.0.0.1:${DEFAULT_PORT}}"
 DOCKER="${DOCKER:-docker}"
 PROXY_PORT="${PROXY_PORT:-8100}"
 IMAGE_KEY=verified
@@ -37,6 +47,14 @@ if ! [[ "${TOOL_TIMEOUT_S}" =~ ^(1[0-5])$ ]]; then
   echo "TOOL_TIMEOUT_S must be an integer in [10, 15], got ${TOOL_TIMEOUT_S}" >&2; exit 2
 fi
 if [[ ! -f "${INSTANCES_FILE}" ]]; then echo "instances file not found: ${INSTANCES_FILE}" >&2; exit 2; fi
+# Synthetic tool time (swesmith/synth_delay.py): pad each tool call to U(T - J, T + J) seconds; T=0 is off.
+SYNTH_TOOL_TIME_S="${SYNTH_TOOL_TIME_S:-0}"
+SYNTH_TOOL_JITTER_S="${SYNTH_TOOL_JITTER_S:-0}"
+for name in SYNTH_TOOL_TIME_S SYNTH_TOOL_JITTER_S; do
+  if ! [[ "${!name}" =~ ^[0-9]+([.][0-9]+)?$ ]]; then echo "${name} must be a number >= 0, got ${!name}" >&2; exit 2; fi
+done
+SYNTH_TAG=""
+if [[ "${SYNTH_TOOL_TIME_S}" != "0" ]]; then SYNTH_TAG="-syn${SYNTH_TOOL_TIME_S}"; fi
 
 # Container helpers live in run.py (single source for the swe-rex name pattern); they get docker, then files/args.
 run_py() { PYTHONPATH="${REPO_ROOT}/swesmith" "${VLLM_PY}" -c "$@"; }
@@ -68,11 +86,14 @@ fi
 
 START_EPOCH="$(date +%s)"
 UTC_START="$(date -u +%Y%m%dT%H%M%SZ)"
-RUN_ID="swebench-${IMAGE_KEY}-c${CONCURRENCY}-b${MAX_NUM_SEQS}-t${MAX_BATCHED_TOKENS}-l${MAX_MODEL_LEN}-${EVICTION_POLICY}-p${PREEMPTION_POLICY}${RUN_TAG:+-${RUN_TAG}}-${UTC_START}"
-RUN_DIR="${RESULTS_ROOT}/${RUN_ID}"
 SERVE_DIR="${RESULTS_ROOT}/${SERVE_RUN_ID}"
+# The Continuum version the server runs (serve_sglang.sh records it); tags the run id as -v<policy>.
+CONTINUUM_POLICY="$(sed -n 's/^CONTINUUM_POLICY=//p' "${SERVE_DIR}/serve_config.env")"
+RUN_ID="swebench-${IMAGE_KEY}${ENGINE_TAG}-c${CONCURRENCY}-b${MAX_NUM_SEQS}-t${MAX_BATCHED_TOKENS}-l${MAX_MODEL_LEN}-${EVICTION_POLICY}-p${PREEMPTION_POLICY}${CONTINUUM_POLICY:+-v${CONTINUUM_POLICY}}${SYNTH_TAG}${RUN_TAG:+-${RUN_TAG}}-${UTC_START}"
+RUN_DIR="${RESULTS_ROOT}/${RUN_ID}"
 mkdir -p "${RUN_DIR}"
 cp "${SERVE_DIR}/serve_config.env" "${RUN_DIR}/serve_config.env"
+printf 'SYNTH_TOOL_TIME_S=%s\nSYNTH_TOOL_JITTER_S=%s\n' "${SYNTH_TOOL_TIME_S}" "${SYNTH_TOOL_JITTER_S}" >> "${RUN_DIR}/serve_config.env"
 SERVE_LOG_OFFSET="$(wc -c < "${SERVE_DIR}/serve.log")"
 
 curl -sf "${UPSTREAM}/v1/models" > /dev/null
@@ -81,15 +102,19 @@ curl -sf "${UPSTREAM}/v1/models" > /dev/null
 curl -sf "${UPSTREAM}/v1/chat/completions" -H 'Content-Type: application/json' \
   -d "{\"model\":\"Qwen/Qwen3-14B-AWQ\",\"messages\":[{\"role\":\"user\",\"content\":\"Count from 1 to 40.\"}],\"max_tokens\":128}" > /dev/null
 METRICS="$(curl -sf "${UPSTREAM}/metrics")"
-LIVE="$(awk '/^vllm:spec_decode_num_draft_tokens_total/ {s+=$NF} END {print (s>0)}' <<< "${METRICS}")"
+if [[ "${ENGINE}" == "vllm" ]]; then
+  LIVE="$(awk '/^vllm:spec_decode_num_draft_tokens_total/ {s+=$NF} END {print (s>0)}' <<< "${METRICS}")"
+else
+  LIVE="$(awk '/^sglang:spec_accept_length/ {if ($NF>1) ok=1} END {print ok+0}' <<< "${METRICS}")"
+fi
 if [[ "${LIVE}" != "1" && "${NO_SPECULATOR:-0}" != "1" ]]; then
-  echo "speculator not live on vllm; discard this run" >&2
+  echo "speculator not live on ${ENGINE}; discard this run" >&2
   exit 3
 fi
 
 WINDOW_START="$(date +%s.%N)"
 "${VLLM_PY}" "${REPO_ROOT}/bench/collect_server_metrics.py" \
-  --engine vllm --url "${UPSTREAM}/metrics" \
+  --engine "${ENGINE}" --url "${UPSTREAM}/metrics" \
   --out "${RUN_DIR}/server_metrics.jsonl" --interval-s 1 --timeout-s 5 &
 COLLECTOR_PID=$!
 nvidia-smi dmon -s pucvmet -d 1 > "${RUN_DIR}/gpu_dmon.log" &
@@ -113,7 +138,9 @@ run_step run "${VLLM_PY}" "${REPO_ROOT}/swesmith/run.py" \
   --max-model-len "${MAX_MODEL_LEN}" --tool-timeout-s "${TOOL_TIMEOUT_S}" \
   --agent-config "${REPO_ROOT}/swebench/agent_config.yaml" \
   --agent-entry "${REPO_ROOT}/swesmith/agent_entry.py" \
-  --sweagent-python "${SWEAGENT_PY}" --docker "${DOCKER}"
+  --sweagent-python "${SWEAGENT_PY}" --docker "${DOCKER}" \
+  --python-standalone-dir "" \
+  --synth-tool-time-s "${SYNTH_TOOL_TIME_S}" --synth-tool-jitter-s "${SYNTH_TOOL_JITTER_S}"
 
 kill "${COLLECTOR_PID}" "${DMON_PID}" 2>/dev/null || true
 wait "${COLLECTOR_PID}" "${DMON_PID}" 2>/dev/null || true
@@ -134,21 +161,30 @@ CLEANUP_FAILURES=0
 if [[ -f "${RUN_DIR}/container_cleanup.log" ]]; then CLEANUP_FAILURES="$(wc -l < "${RUN_DIR}/container_cleanup.log" | tr -d ' ')"; fi
 
 tail -c "+$((SERVE_LOG_OFFSET + 1))" "${SERVE_DIR}/serve.log" > "${RUN_DIR}/serve.log"
-run_step summarize_sla "${VLLM_PY}" "${REPO_ROOT}/bench/summarize_sla.py" run --engine vllm --run-dir "${RUN_DIR}"
+run_step summarize_sla "${VLLM_PY}" "${REPO_ROOT}/bench/summarize_sla.py" run --engine "${ENGINE}" --run-dir "${RUN_DIR}"
 
 # Let the last OTLP span batch reach the collector, then write every CSV (empty harbor/: tasks.csv is header-only).
 sleep 10
-ENGINE_VERSION="$("${VLLM_PY}" -c "import vllm; print(vllm.__version__)" || echo unknown)"
+ENGINE_VERSION="$("${ENGINE_PY}" -c "import ${ENGINE}; print(${ENGINE}.__version__)" || echo unknown)"
+if [[ "${ENGINE}" == "vllm" ]]; then RAW_SOURCE="${RESULTS_ROOT}/otel/spans.jsonl"; else RAW_SOURCE="${SERVE_DIR}/sglang-request-metrics"; fi
 run_step run_csv "${VLLM_PY}" "${REPO_ROOT}/bench/run_csv.py" \
-  --engine vllm --run-dir "${RUN_DIR}" \
+  --engine "${ENGINE}" --run-dir "${RUN_DIR}" \
   --window-start "${WINDOW_START}" --window-end "${WINDOW_END}" \
-  --raw-source "${RESULTS_ROOT}/otel/spans.jsonl" --all-runs-csv "${RESULTS_ROOT}/all_runs.csv" \
+  --raw-source "${RAW_SOURCE}" --all-runs-csv "${RESULTS_ROOT}/all_runs.csv" \
   --max-context "${MAX_MODEL_LEN}" --job "swebench-${IMAGE_KEY}" --concurrency "${CONCURRENCY}" \
   --engine-version "${ENGINE_VERSION}" --repo-sha "$(git -C "${REPO_ROOT}" rev-parse --short HEAD)" \
   --utc-start "${UTC_START}" --profile-dir "${RUN_DIR}/torch_profile"
 
-# KV pool size comes from the server's startup log (last "Available KV cache memory: 5.98 GiB" line in the full serve.log).
-KV_POOL_GB="$(sed -nE 's/.*Available KV cache memory: ([0-9.]+) GiB.*/\1/p' "${SERVE_DIR}/serve.log" | tail -n 1)"
+# KV pool size comes from the server's startup log: vLLM's last "Available KV cache memory: 5.98 GiB" line, or, for
+# SGLang, K + V summed over the "KV Cache is allocated. ... K size: 3.15 GB, V size: 3.15 GB" lines (target and EAGLE3
+# draft pools) after the last "server_args=" line, which marks the latest start in the appended serve.log.
+if [[ "${ENGINE}" == "vllm" ]]; then
+  KV_POOL_GB="$(sed -nE 's/.*Available KV cache memory: ([0-9.]+) GiB.*/\1/p' "${SERVE_DIR}/serve.log" | tail -n 1)"
+else
+  KV_POOL_GB="$(awk '/server_args=/ {s = 0; n = 0}
+    match($0, /K size: [0-9.]+ GB, V size: [0-9.]+ GB/) {split(substr($0, RSTART, RLENGTH), f, " "); s += f[3] + f[7]; n++}
+    END {if (n > 0) printf "%.2f\n", s}' "${SERVE_DIR}/serve.log")"
+fi
 KV_ARGS=()
 if [[ -n "${KV_POOL_GB}" ]]; then
   KV_ARGS=(--kv-pool-gb "${KV_POOL_GB}")
@@ -157,7 +193,7 @@ else
 fi
 
 run_step report env PYTHONPATH="${REPO_ROOT}/bench:${REPO_ROOT}/swesmith" \
-  "${VLLM_PY}" "${REPO_ROOT}/swesmith/report.py" --run-dir "${RUN_DIR}" --window-start "${WINDOW_START}" "${KV_ARGS[@]}"
+  "${VLLM_PY}" "${REPO_ROOT}/swesmith/report.py" --engine "${ENGINE}" --run-dir "${RUN_DIR}" --window-start "${WINDOW_START}" "${KV_ARGS[@]}"
 
 SERVE_ALIVE=false
 if curl -sf --max-time 5 "${UPSTREAM}/v1/models" > /dev/null; then SERVE_ALIVE=true; fi

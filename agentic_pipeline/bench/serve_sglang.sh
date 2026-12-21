@@ -4,7 +4,9 @@
 # EVICTION_POLICY (lru lfu slru priority tlru agent) and PREEMPTION_POLICY (length, priority or continuum).
 # tlru also needs TLRU_THRESHOLD and TLRU_NEXT_PROMPT, both in tokens.
 # agent (cse291-agent-evict branch) also needs AGENT_IDLE_S and AGENT_SHARED_HITS.
-# continuum (cse291-continuum branch) also needs CONTINUUM_TTL_S, the KV pin time in seconds.
+# continuum (cse291-continuum branch) also needs CONTINUUM_TTL_S, the KV pin time in seconds, and takes an optional
+# CONTINUUM_POLICY (default base). Optional MEM_FRACTION_STATIC (default 0.85) sizes the KV pool.
+# Optional KV_CACHE_DTYPE (default auto = fp16; fp8_e4m3 matches Raghu's fp8 vLLM runs).
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/serve_env.sh"
@@ -25,8 +27,26 @@ if [[ "${PREEMPTION_POLICY}" == "priority" ]]; then
 fi
 if [[ "${PREEMPTION_POLICY}" == "continuum" ]]; then
   require_env CONTINUUM_TTL_S
-  extra_args+=(--schedule-policy continuum --continuum-ttl-s "${CONTINUUM_TTL_S}")
+  # Which Continuum version (sglang/srt/managers/continuum_policies); base = the frozen fixed-TTL Continuum.
+  CONTINUUM_POLICY="${CONTINUUM_POLICY:-base}"
+  echo "CONTINUUM_POLICY=${CONTINUUM_POLICY}" >> "${RUN_DIR}/serve_config.env"
+  extra_args+=(--schedule-policy continuum --continuum-ttl-s "${CONTINUUM_TTL_S}"
+    --continuum-policy "${CONTINUUM_POLICY}")
+  if [[ -n "${CONTINUUM_TTR_WEIGHTS:-}" ]]; then
+    echo "CONTINUUM_TTR_WEIGHTS=${CONTINUUM_TTR_WEIGHTS}" >> "${RUN_DIR}/serve_config.env"
+    extra_args+=(--continuum-ttr-weights "${CONTINUUM_TTR_WEIGHTS}")
+  fi
+  if [[ "${CONTINUUM_POLICY}" == "raghu-adaptive" ]]; then
+    # Host KV tier for the move action; 12 GB matches Raghu's vLLM OffloadingConnector cpu_bytes_to_use.
+    echo "HICACHE_SIZE_GB=12" >> "${RUN_DIR}/serve_config.env"
+    extra_args+=(--enable-hierarchical-cache --hicache-size 12)
+  fi
 fi
+# Lower it to shrink the KV pool and create memory pressure; 0.85 is the measured default.
+MEM_FRACTION_STATIC="${MEM_FRACTION_STATIC:-0.85}"
+echo "MEM_FRACTION_STATIC=${MEM_FRACTION_STATIC}" >> "${RUN_DIR}/serve_config.env"
+KV_CACHE_DTYPE="${KV_CACHE_DTYPE:-auto}"
+echo "KV_CACHE_DTYPE=${KV_CACHE_DTYPE}" >> "${RUN_DIR}/serve_config.env"
 
 # NO_SPECULATOR=1 drops the EAGLE3 head to measure its memory cost.
 spec_args=(--speculative-algorithm EAGLE3
@@ -48,7 +68,8 @@ python -m sglang.launch_server \
   --context-length "${MAX_MODEL_LEN}" \
   --max-running-requests "${MAX_NUM_SEQS}" \
   --chunked-prefill-size "${MAX_BATCHED_TOKENS}" \
-  --mem-fraction-static 0.85 \
+  --mem-fraction-static "${MEM_FRACTION_STATIC}" \
+  --kv-cache-dtype "${KV_CACHE_DTYPE}" \
   --radix-eviction-policy "${EVICTION_POLICY}" \
   --retraction-policy "${PREEMPTION_POLICY}" \
   --disable-prefill-cuda-graph \

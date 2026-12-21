@@ -53,6 +53,12 @@ GAUGES: dict[Engine, Gauges] = {
         generation_tokens_total="sglang:generation_tokens_total",
         preemptions_total="sglang:num_retracted_requests_total",
         prefix_hits_total=None,
+        continuum_pins_total="sglang:continuum_pins_total",
+        continuum_unpins_ttl_total="sglang:continuum_unpins_total{reason=ttl}",
+        continuum_unpins_next_turn_total="sglang:continuum_unpins_total{reason=next_turn}",
+        continuum_unpins_pressure_total="sglang:continuum_unpins_total{reason=pressure}",
+        # SGLang pins radix-tree nodes, so this gauge counts pinned tokens, not blocks.
+        continuum_pinned_blocks="sglang:continuum_pinned_tokens",
     ),
 }
 
