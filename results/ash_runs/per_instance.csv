@@ -1,0 +1,197 @@
+run_id,label,instance_id,exit_status,api_calls,task_s,requests,prompt_tokens,completion_tokens,e2e_sum_s,e2e_mean_s
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),sympy__sympy-18189,exit_cost,13,33.66,13,55192,759,19.32,1.486
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-14787,exit_cost,13,210.03,13,92007,9595,179.44,13.803
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),pytest-dev__pytest-6202,exit_format,3,27.6,3,6236,186,4.0,1.333
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-16642,exit_cost,13,64.6,13,57947,1436,31.85,2.45
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-10914,exit_cost,13,57.39,13,35062,1249,25.61,1.97
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-15851,exit_cost,13,46.86,13,52235,544,13.95,1.073
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),sympy__sympy-15875,exit_cost,13,44.92,13,39060,698,14.53,1.117
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),pytest-dev__pytest-7521,exit_cost,13,45.3,13,71544,681,18.72,1.44
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-13363,exit_cost,13,59.04,13,36302,1488,27.44,2.111
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-13112,exit_cost,13,53.42,13,34031,1037,22.43,1.725
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),astropy__astropy-7166,exit_cost,13,51.54,13,46552,846,22.87,1.759
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),matplotlib__matplotlib-24177,exit_cost,13,45.39,13,51342,559,14.43,1.11
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-13406,exit_cost,13,51.55,13,73988,698,20.48,1.576
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),matplotlib__matplotlib-23476,exit_cost,13,47.25,13,63706,680,16.93,1.302
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-13933,exit_format,3,29.59,3,4936,295,6.37,2.124
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-16333,exit_cost,13,44.5,13,48468,746,17.46,1.343
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),matplotlib__matplotlib-26208,exit_cost,13,44.77,13,71476,573,18.6,1.431
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),scikit-learn__scikit-learn-13496,exit_cost,13,38.26,13,37695,569,12.21,0.939
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),django__django-15569,exit_cost,13,45.15,13,54378,687,18.07,1.39
+swebench-verified-c1-b8-t8192-l30000-lru-pfcfs-smoke20-20261119T045732Z,vLLM fcfs c1 smoke20 (Raghu),sympy__sympy-21847,exit_cost,13,45.42,13,51079,908,19.85,1.527
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-12262,exit_cost,13,77.67,13,62886,587,34.2,2.631
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-12858,exit_cost,13,91.17,13,55115,810,46.98,3.614
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-11734,exit_cost,13,96.2,13,44961,837,52.59,4.046
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-11477,exit_cost,13,106.17,13,51304,1425,62.63,4.817
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-10554,exit_cost,13,61.47,13,69285,716,36.98,2.844
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-11138,exit_cost,13,60.82,13,81441,604,35.96,2.766
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-11885,exit_cost,13,59.1,13,48572,728,34.69,2.669
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-ctrl-20261203T015343Z,vLLM continuum c4 prelim8 ctrl (Raghu),django__django-11400,exit_cost,13,71.44,13,41467,1057,46.59,3.584
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-11477,exit_cost,13,66.48,13,64553,709,37.91,2.916
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-12858,exit_cost,13,69.6,13,51040,723,42.94,3.303
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-11734,exit_cost,13,73.36,13,60049,716,43.46,3.343
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-12262,exit_cost,13,74.85,13,53588,844,47.28,3.637
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-10554,exit_cost,13,73.05,13,80184,715,44.07,3.39
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-11138,exit_cost,13,73.27,13,60921,640,42.44,3.265
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-11400,exit_cost,13,69.91,13,52341,649,43.46,3.343
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat-20261203T021910Z,vLLM continuum c4 prelim8 treat (Raghu),django__django-11885,exit_cost,13,68.57,13,43734,662,42.67,3.282
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),astropy__astropy-13398,exit_cost,13,69.62,13,66432,569,42.49,3.268
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-10554,exit_cost,13,83.36,13,85140,729,54.4,4.184
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),astropy__astropy-14369,exit_cost,13,83.98,13,62266,723,55.4,4.262
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),astropy__astropy-13579,exit_cost,13,84.72,13,74398,802,57.69,4.437
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11138,exit_cost,13,56.25,13,72279,568,29.57,2.275
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11885,exit_cost,13,65.51,13,52307,629,37.14,2.857
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12325,exit_cost,13,67.65,13,58859,603,39.75,3.058
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11400,exit_cost,13,72.91,13,47674,850,45.45,3.496
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12708,exit_cost,13,54.63,13,55859,674,24.63,1.895
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13344,exit_cost,13,62.19,13,52937,680,35.41,2.724
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13212,exit_cost,13,70.26,13,45914,883,42.95,3.304
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13449,exit_cost,13,59.83,13,59907,615,31.31,2.409
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13128,exit_cost,13,91.21,13,60895,1527,63.81,4.908
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14007,exit_cost,13,73.02,13,60459,942,46.09,3.545
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14631,exit_cost,13,60.74,13,52508,552,33.8,2.6
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14011,exit_cost,13,69.82,13,66610,736,42.76,3.289
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13837,exit_cost,13,95.82,13,61274,1655,68.64,5.28
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-15268,exit_cost,13,60.13,13,60863,653,33.43,2.571
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-15503,exit_cost,13,64.21,13,57604,672,36.21,2.785
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-15629,exit_cost,13,63.8,13,38664,608,36.18,2.783
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-15957,exit_cost,13,55.09,13,24502,690,27.9,2.146
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-16263,exit_cost,13,65.73,13,45436,697,36.33,2.795
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-16560,exit_cost,13,62.66,13,28787,716,36.16,2.781
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-15128,exit_cost,13,158.52,13,64094,3513,129.51,9.962
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-16631,exit_cost,13,63.98,13,78814,639,36.44,2.803
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pylint-dev__pylint-4551,exit_cost,13,60.84,13,58389,494,35.81,2.754
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pydata__xarray-6992,exit_cost,13,76.15,13,53688,872,50.82,3.909
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pydata__xarray-3993,exit_cost,13,77.43,13,56703,874,52.02,4.001
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pylint-dev__pylint-8898,exit_cost,13,47.71,13,35036,626,22.57,1.736
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pytest-dev__pytest-5787,exit_cost,13,66.38,13,60984,479,40.95,3.15
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pytest-dev__pytest-10356,exit_cost,13,75.37,13,49651,638,48.22,3.709
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),pytest-dev__pytest-6197,exit_cost,13,78.43,13,77354,619,52.78,4.06
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),scikit-learn__scikit-learn-25102,exit_cost,13,82.83,13,78734,868,57.52,4.424
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sphinx-doc__sphinx-11510,exit_cost,13,58.04,13,64096,578,32.96,2.535
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sphinx-doc__sphinx-7590,exit_cost,13,56.93,13,26630,664,33.31,2.562
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sphinx-doc__sphinx-8548,exit_cost,13,59.07,13,56156,716,34.37,2.644
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sphinx-doc__sphinx-9229,exit_cost,13,65.27,13,70398,828,40.57,3.121
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sphinx-doc__sphinx-9461,exit_cost,13,52.79,13,40397,594,27.59,2.122
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-12489,exit_cost,13,54.69,13,41855,700,30.28,2.33
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-13852,exit_cost,13,52.6,13,47868,659,29.01,2.231
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-13878,exit_cost,13,76.31,13,66250,861,51.59,3.969
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-14248,exit_cost,13,72.72,13,52589,677,48.29,3.714
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-16597,exit_cost,13,109.11,13,121659,997,84.49,6.499
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-17630,exit_cost,13,118.16,13,113390,1099,92.6,7.123
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11087,exit_cost,13,73.53,13,77140,495,47.16,3.628
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),sympy__sympy-18199,exit_cost,13,88.94,13,57178,776,63.35,4.873
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11141,exit_format,5,41.96,5,12190,544,17.65,3.53
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11095,exit_cost,13,58.13,13,41819,943,32.71,2.516
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11149,exit_cost,13,61.69,13,46115,835,34.79,2.676
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11265,exit_cost,13,68.93,13,53603,995,41.52,3.194
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11292,exit_cost,13,60.51,13,51557,774,33.41,2.57
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11276,exit_cost,13,67.35,13,53388,980,39.14,3.011
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11333,submitted,5,48.65,5,10855,641,23.18,4.636
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11477,exit_cost,13,55.19,13,50071,617,25.92,1.994
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11532,exit_cost,13,88.46,13,112263,720,62.22,4.786
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11728,exit_cost,13,90.4,13,56374,667,63.78,4.906
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11734,exit_cost,13,83.7,13,64016,660,56.93,4.379
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11740,exit_cost,13,71.85,13,62571,602,45.85,3.527
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11749,exit_cost,13,57.63,13,56007,737,30.49,2.345
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11848,exit_cost,13,61.83,13,45701,794,31.72,2.44
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11999,exit_cost,13,65.2,13,33226,790,34.09,2.622
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-11790,exit_cost,13,77.65,13,44542,1113,50.15,3.858
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12143,exit_cost,13,71.14,13,45781,1008,45.31,3.486
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12262,exit_cost,13,71.84,13,46832,872,43.04,3.311
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12155,exit_cost,13,92.77,13,52386,1644,65.81,5.063
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12273,exit_cost,13,62.85,13,43069,629,36.0,2.769
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12050,exit_cost,13,156.58,13,68984,3708,130.63,10.049
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12406,exit_cost,13,68.21,13,58532,629,41.0,3.154
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12663,exit_cost,13,62.44,13,96185,562,36.74,2.826
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12754,exit_cost,13,56.3,13,46158,546,27.36,2.104
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12858,exit_cost,13,55.26,13,48647,594,27.33,2.102
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12774,exit_cost,13,68.24,13,52587,830,40.38,3.107
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-12965,exit_cost,13,62.11,13,55126,849,35.68,2.745
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13028,exit_cost,13,51.86,13,44609,529,21.96,1.69
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13033,exit_cost,13,62.28,13,55798,637,29.68,2.283
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13158,exit_cost,13,62.33,13,65020,737,32.09,2.469
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13121,exit_cost,13,86.86,13,50102,1433,59.78,4.598
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13315,exit_cost,13,55.73,13,37162,671,26.15,2.012
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13279,exit_cost,13,78.08,13,64129,1013,50.28,3.868
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13346,exit_cost,13,53.76,13,42412,541,27.21,2.093
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13343,exit_cost,13,58.93,13,57228,688,32.4,2.493
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13516,exit_cost,13,61.66,13,56795,710,34.72,2.671
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13401,exit_cost,13,85.94,13,49992,1311,55.99,4.307
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13590,exit_cost,13,67.51,13,33680,814,38.45,2.958
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13568,exit_cost,13,72.51,13,42340,921,46.0,3.538
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13925,exit_cost,13,73.78,13,68456,785,40.42,3.109
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13820,exit_cost,13,79.29,13,56592,947,50.89,3.915
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13810,exit_cost,13,101.06,13,64630,1783,72.45,5.573
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13964,exit_cost,13,80.62,13,37312,627,49.54,3.811
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14017,exit_cost,13,83.95,13,69113,787,53.51,4.116
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-13670,exit_cost,13,198.96,13,100553,2780,134.03,10.31
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14122,exit_format,11,94.19,11,27451,1422,67.48,6.134
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14140,exit_cost,13,69.67,13,53334,1020,44.59,3.43
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14311,exit_cost,13,61.32,13,71053,679,33.96,2.612
+swebench-verified-c4-b8-t8192-l30000-lru-pcontinuum-treat100-20261203T034822Z,vLLM continuum c4 kept100 (Raghu),django__django-14155,exit_cost,13,72.46,13,46953,994,43.12,3.317
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,django__django-16642,exit_cost,13,126.33,13,41849,645,90.92,6.994
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,pytest-dev__pytest-6202,exit_cost,13,139.53,13,34842,791,111.15,8.55
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,sympy__sympy-18189,exit_cost,13,148.76,13,46046,913,119.39,9.184
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,django__django-14787,exit_cost,13,195.97,13,46953,1334,161.76,12.443
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,django__django-15851,exit_cost,13,95.36,13,51940,507,66.37,5.105
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,sympy__sympy-15875,exit_cost,13,120.98,13,53966,726,98.1,7.546
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,django__django-10914,exit_cost,13,169.77,13,34336,1123,141.06,10.851
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,pytest-dev__pytest-7521,exit_cost,13,113.02,13,63707,704,90.89,6.991
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,django__django-13363,exit_cost,13,109.61,13,41509,619,81.05,6.234
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-ash-20261204T215746Z,SGLang continuum c4,django__django-13112,exit_cost,13,133.74,13,41421,880,106.6,8.2
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,pytest-dev__pytest-6202,exit_cost,13,129.03,13,38659,706,105.04,8.08
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,django__django-16642,exit_cost,13,138.17,13,55821,694,110.25,8.481
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,django__django-14787,exit_cost,13,143.56,13,71698,851,116.01,8.924
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,sympy__sympy-18189,exit_cost,13,146.34,13,45678,837,120.82,9.294
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,django__django-15851,exit_cost,13,97.59,13,53977,538,71.07,5.467
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,sympy__sympy-15875,exit_cost,13,126.07,13,72025,780,102.72,7.901
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,pytest-dev__pytest-7521,exit_cost,13,148.17,13,67665,883,125.03,9.617
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,django__django-10914,exit_cost,13,175.82,13,41717,1035,150.21,11.554
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,django__django-13363,exit_cost,13,115.76,13,37069,748,92.55,7.12
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-plength-ash-normal-20261204T224157Z,SGLang normal c4,django__django-13112,exit_cost,13,146.08,13,42530,1161,122.05,9.388
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,sympy__sympy-18189,exit_cost,13,53.68,13,47689,760,28.53,2.195
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,pytest-dev__pytest-6202,exit_cost,13,53.88,13,42131,778,30.16,2.32
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,django__django-14787,exit_format,6,63.75,6,14850,1397,40.58,6.764
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,django__django-16642,exit_cost,13,66.23,13,56614,1228,40.6,3.123
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,django__django-15851,exit_format,11,57.87,11,38114,1053,34.13,3.102
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,django__django-10914,exit_cost,13,61.21,13,44359,984,35.62,2.74
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,pytest-dev__pytest-7521,exit_cost,13,50.45,13,58374,715,27.52,2.117
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,sympy__sympy-15875,exit_cost,13,59.78,13,47897,1073,36.44,2.803
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,django__django-13112,exit_cost,13,46.16,13,41671,684,20.1,1.546
+swebench-verified-c4-b8-t8192-l30000-lru-pfcfs-ash-vllm-20261204T225404Z,vLLM fcfs c4,django__django-13363,exit_cost,13,56.45,13,36039,1458,30.78,2.367
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-canary-20261206T101231Z,"SGLang continuum base, synthetic 8 s tools, canary c4",sympy__sympy-18189,exit_cost,13,228.89,13,56092,700,99.86,7.681
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-canary-20261206T101231Z,"SGLang continuum base, synthetic 8 s tools, canary c4",django__django-16642,exit_cost,13,240.24,13,40939,778,110.02,8.463
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-canary-20261206T101231Z,"SGLang continuum base, synthetic 8 s tools, canary c4",django__django-14787,exit_cost,13,240.32,13,54852,725,101.63,7.817
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-canary-20261206T101231Z,"SGLang continuum base, synthetic 8 s tools, canary c4",pytest-dev__pytest-6202,exit_cost,13,261.0,13,56247,868,125.26,9.636
+swebench-verified-sglang-c4-b8-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-canary-20261206T101231Z,"SGLang continuum base, synthetic 8 s tools, canary c4",django__django-10914,exit_cost,13,235.69,13,34348,999,110.25,8.481
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",django__django-15851,exit_cost,13,238.7,13,49203,603,102.46,7.882
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",sympy__sympy-15875,exit_cost,13,240.99,13,60919,831,114.03,8.771
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",sympy__sympy-18189,exit_cost,13,245.68,13,57204,654,118.63,9.125
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",pytest-dev__pytest-7521,exit_cost,13,249.25,13,74555,800,126.52,9.732
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",pytest-dev__pytest-6202,exit_cost,13,267.43,13,44530,799,132.96,10.228
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",django__django-14787,exit_cost,13,267.57,13,47279,918,135.31,10.408
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",django__django-16642,exit_cost,13,272.28,13,59320,965,148.64,11.434
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",django__django-10914,exit_cost,13,307.84,13,35375,1321,177.27,13.636
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",django__django-13112,exit_cost,13,219.74,13,33317,1004,100.85,7.757
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-press-20261206T102801Z,"SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",django__django-13363,exit_cost,13,240.9,13,40553,995,116.51,8.962
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",pytest-dev__pytest-7521,exit_cost,13,305.55,13,57617,935,184.02,14.156
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",django__django-15851,exit_cost,13,315.05,13,52587,577,183.99,14.153
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",sympy__sympy-18189,exit_cost,13,322.26,13,54602,753,194.58,14.968
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",sympy__sympy-15875,exit_cost,13,332.22,13,56464,727,205.35,15.796
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",pytest-dev__pytest-6202,exit_cost,13,337.07,13,47507,756,201.67,15.513
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",django__django-16642,exit_cost,13,367.35,13,59010,904,242.21,18.631
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",django__django-10914,exit_cost,13,427.24,13,35513,1356,296.52,22.81
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",django__django-13112,exit_cost,13,204.33,13,32134,843,89.58,6.891
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",django__django-13363,exit_cost,13,216.05,13,41831,712,98.45,7.573
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T103851Z,"SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",django__django-14787,exit_cost,13,626.05,13,89226,4530,493.32,37.948
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",pytest-dev__pytest-6202,,8,1800.17,8,18018,403,99.51,12.438
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",django__django-14787,,3,1800.17,5,16206,517,87.42,17.484
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",sympy__sympy-18189,,12,1800.18,12,47435,762,150.64,12.553
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",django__django-16642,,12,1800.19,12,52816,1023,191.72,15.977
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",pytest-dev__pytest-7521,,8,1800.16,8,32236,463,92.75,11.594
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",django__django-10914,,11,1800.19,12,31487,1223,1110.1,92.508
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",sympy__sympy-15875,,12,1800.16,12,75414,690,192.33,16.028
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",django__django-15851,,12,1800.18,13,51526,1152,1099.46,84.574
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",django__django-13363,exit_cost,13,794.31,14,45519,672,685.47,48.962
+swebench-verified-sglang-c8-b16-t8192-l30000-lru-pcontinuum-vbase-syn8-ash-m075-20261206T105539Z,"SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",django__django-13112,exit_cost,13,850.99,14,37543,1054,744.62,53.187

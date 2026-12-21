@@ -1,0 +1,14 @@
+{
+  "label": "SGLang continuum base TTL 2, synth 8 s, c8 b16, pool 0.75",
+  "owner": "ash",
+  "compare_group": "synth8-c8-m075",
+  "engine": "sglang",
+  "build": "cse291-continuum ccb6285b (base, TTL 2 s, mem fraction 0.75, 27,410-token pool)",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 8,
+  "status": "ok",
+  "notes": "First run with real KV pressure: hit 0.78 (vs 0.91 on the 41k pool), e2e p90 36.8 s (vs 13.8 s). All 130 pins expired by TTL before the ~8 s tools returned, then the KV got evicted, so turns re-prefilled. Base reference for the version comparisons."
+}

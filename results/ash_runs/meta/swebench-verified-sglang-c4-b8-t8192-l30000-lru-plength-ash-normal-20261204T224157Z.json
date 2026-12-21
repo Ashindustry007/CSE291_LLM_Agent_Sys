@@ -1,0 +1,14 @@
+{
+  "label": "SGLang normal c4",
+  "owner": "ash",
+  "compare_group": "smoke10-c4",
+  "engine": "sglang",
+  "build": "cse291-agent-evict ee1aa866 (team build, no continuum)",
+  "queue_policy": "fcfs",
+  "retraction_policy": "length",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 4,
+  "status": "ok",
+  "notes": "Control for the Continuum run: same tasks, same memory pool (41,358 tokens)."
+}

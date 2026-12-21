@@ -1,0 +1,14 @@
+{
+  "label": "SGLang continuum base TTL 10, synth 8 s, c8 b16, pool 0.75",
+  "owner": "ash",
+  "compare_group": "synth8-c8-m075",
+  "engine": "sglang",
+  "build": "cse291-continuum ccb6285b (base, TTL 10 s, mem fraction 0.75, 27,410-token pool)",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 8,
+  "status": "ok",
+  "notes": "Pins outlast the 8 s tools, so hit rate rose to 0.93, but pinned KV filled the pool (92%) and blocked admission: 2 running / 6 queued, 22 of 132 requests hit the proxy timeout (502), 8 of 10 tasks hit the session wall timeout, job wall 2686 s vs 658 s at TTL 2. Base only unpins when a running decode batch runs out of memory (scheduler.py update_running_batch), never when a waiting request cannot be admitted; the paper unpins there too."
+}

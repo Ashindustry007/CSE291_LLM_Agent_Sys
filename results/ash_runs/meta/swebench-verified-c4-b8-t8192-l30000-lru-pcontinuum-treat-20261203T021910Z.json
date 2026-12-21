@@ -1,0 +1,14 @@
+{
+  "label": "vLLM continuum c4 prelim8 treat (Raghu)",
+  "owner": "raghu",
+  "compare_group": "reference",
+  "engine": "vllm",
+  "build": "team vllm fork + uncommitted continuum edits",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "fp8_per_token_head",
+  "dataset": "prelim8 (/data/verified/instances_prelim8.jsonl)",
+  "concurrency": 4,
+  "status": "ok",
+  "notes": "As ctrl plus PRESSURE_TTL=1 (uncommitted knob). Reference only."
+}

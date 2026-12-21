@@ -1,0 +1,14 @@
+{
+  "label": "vLLM fcfs c4",
+  "owner": "ash",
+  "compare_group": "smoke10-c4",
+  "engine": "vllm",
+  "build": "team vllm 4b7cdeae + Raghu's uncommitted edits (continuum off)",
+  "queue_policy": "fcfs",
+  "retraction_policy": "vllm default",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 4,
+  "status": "ok",
+  "notes": "vLLM baseline on the same 10 tasks, same 30k context, fp16 KV (pool 38,256 tokens vs SGLang 41,358)."
+}

@@ -1,0 +1,14 @@
+{
+  "label": "SGLang continuum base, synthetic 8 s tools, c8 b16 (pressure check)",
+  "owner": "ash",
+  "compare_group": "synth8-pressure-calib",
+  "engine": "sglang",
+  "build": "cse291-continuum ccb6285b (base, TTL 2 s, mem fraction 0.85)",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 8,
+  "status": "ok",
+  "notes": "Pressure calibration. Peak KV 88% (vs 51% at c4), but 0 pressure unpins and 0 retractions: all 130 pins expired by TTL before the ~8 s tools returned, and the unpinned KV stayed cached (hit 0.91). Not enough pressure; next step shrinks the pool (mem fraction 0.75)."
+}

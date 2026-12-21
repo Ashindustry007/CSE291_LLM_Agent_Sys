@@ -1,0 +1,14 @@
+{
+  "label": "SGLang continuum c4",
+  "owner": "ash",
+  "compare_group": "smoke10-c4",
+  "engine": "sglang",
+  "build": "cse291-continuum f21af8d5 (TTL 2 s)",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 4,
+  "status": "ok",
+  "notes": "First end-to-end Continuum run. No KV pressure (peak 36%), so pins never had to save anything."
+}

@@ -1,0 +1,14 @@
+{
+  "label": "SGLang continuum c4 (failed launch)",
+  "owner": "ash",
+  "compare_group": "failed",
+  "engine": "sglang",
+  "build": "cse291-continuum f21af8d5",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 10 (/data/swebench/instances_smoke20.jsonl, COUNT=10)",
+  "concurrency": 4,
+  "status": "failed: run.py needs --python-standalone-dir",
+  "notes": "run_swebench.sh on the raghu branch did not pass --python-standalone-dir; no task started. Fixed by passing an empty value, as Raghu's box copy does."
+}

@@ -1,0 +1,14 @@
+{
+  "label": "vLLM fcfs c1 smoke20 (Raghu)",
+  "owner": "raghu",
+  "compare_group": "reference",
+  "engine": "vllm",
+  "build": "team vllm fork, Nov 19",
+  "queue_policy": "fcfs",
+  "retraction_policy": "vllm default",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 all 20 (/data/swebench/instances_smoke20.jsonl)",
+  "concurrency": 1,
+  "status": "ok",
+  "notes": "Raghu's first SWE-bench smoke. Same task set as ours (our 10 are its first 10) but 1 in flight, so speed is not directly comparable; per_instance.csv has the overlapping 10."
+}

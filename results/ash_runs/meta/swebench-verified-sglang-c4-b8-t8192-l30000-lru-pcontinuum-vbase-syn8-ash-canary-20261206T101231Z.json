@@ -1,0 +1,14 @@
+{
+  "label": "SGLang continuum base, synthetic 8 s tools, canary c4",
+  "owner": "ash",
+  "compare_group": "synth8-canary",
+  "engine": "sglang",
+  "build": "cse291-continuum ccb6285b (base = continuum-base f21af8d5, TTL 2 s)",
+  "queue_policy": "continuum",
+  "retraction_policy": "continuum",
+  "kv_dtype": "float16",
+  "dataset": "smoke20 first 5 (/data/swebench/instances_smoke20.jsonl, COUNT=5)",
+  "concurrency": 4,
+  "status": "ok",
+  "notes": "Canary for synthetic tool time (U(6,10) s pad): gap p50 8.54 s vs 0.31 s before, 0 timeouts. Peak KV 51%, so still no pressure; prefix hit 0.91 even though the 2 s TTL expires before every tool returns."
+}
