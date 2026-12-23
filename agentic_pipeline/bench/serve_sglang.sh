@@ -36,8 +36,8 @@ if [[ "${PREEMPTION_POLICY}" == "continuum" ]]; then
     echo "CONTINUUM_TTR_WEIGHTS=${CONTINUUM_TTR_WEIGHTS}" >> "${RUN_DIR}/serve_config.env"
     extra_args+=(--continuum-ttr-weights "${CONTINUUM_TTR_WEIGHTS}")
   fi
-  if [[ "${CONTINUUM_POLICY}" == "raghu-adaptive" ]]; then
-    # Host KV tier for the move action; 12 GB matches Raghu's vLLM OffloadingConnector cpu_bytes_to_use.
+  if [[ "${CONTINUUM_POLICY}" == "raghu-adaptive" || "${CONTINUUM_POLICY}" == "raghu-adaptive2" ]]; then
+    # Host KV tier for move / quant_move; 12 GB matches Raghu's vLLM OffloadingConnector cpu_bytes_to_use.
     echo "HICACHE_SIZE_GB=12" >> "${RUN_DIR}/serve_config.env"
     extra_args+=(--enable-hierarchical-cache --hicache-size 12)
   fi
